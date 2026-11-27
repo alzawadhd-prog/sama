@@ -1,0 +1,30 @@
+{% extends "layouts.master" %}
+{% block content %}
+<section class="container mx-auto px-4 py-12 grid md:grid-cols-2 gap-12">
+  <div class="grid gap-3">
+    {% for image in product.images %}
+    <img src="{{ image.url }}" alt="{{ image.alt ?: product.name }}" class="w-full aspect-[3/4] object-cover bg-sama-soft">
+    {% endfor %}
+  </div>
+  <div class="md:sticky md:top-28 self-start">
+    <salla-breadcrumb></salla-breadcrumb>
+    <h1 class="text-3xl font-bold mt-4">{{ product.name }}</h1>
+    <p class="text-2xl text-sama-red mt-3">
+      {% if product.is_on_sale %}<span class="line-through opacity-50 text-lg me-2">{{ product.regular_price|money }}</span>{% endif %}
+      {{ product.price|money }}
+    </p>
+    <form onchange="salla.product.getPrice(new FormData(this))" class="mt-8 space-y-6">
+      <input type="hidden" name="id" value="{{ product.id }}">
+      <salla-product-options product-id="{{ product.id }}" options="{{ product.options|json_encode }}"></salla-product-options>
+      <salla-quantity-input name="quantity" value="1"></salla-quantity-input>
+      <salla-add-product-button product-id="{{ product.id }}" product-status="{{ product.status }}" product-type="{{ product.type }}" class="w-full"></salla-add-product-button>
+    </form>
+    <div class="mt-10 border-t border-sama-line pt-6 leading-8">{{ product.description|raw }}</div>
+  </div>
+</section>
+<section class="container mx-auto px-4 pb-16">
+  <h2 class="text-2xl font-bold mb-6">قد يعجبك أيضاً</h2>
+  <salla-products-slider source="related" source-value="{{ product.id }}"></salla-products-slider>
+  <div class="mt-12"><salla-comments item-id="{{ product.id }}" type="product"></salla-comments></div>
+</section>
+{% endblock %}

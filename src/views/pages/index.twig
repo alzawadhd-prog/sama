@@ -1,0 +1,47 @@
+{% extends "layouts.master" %}
+{% block content %}
+{# البانر الرئيسي بعرض الشاشة #}
+<section>
+  <a href="{{ theme.settings.get('hero_link') ?: link('products') }}" class="block relative bg-sama-soft">
+    {% if theme.settings.get('hero_image') %}
+      <img src="{{ theme.settings.get('hero_image') }}" alt="بوتيك سما" class="w-full h-auto">
+    {% else %}
+      <div class="h-[70vh] min-h-[420px] flex items-center justify-center text-center px-4">
+        <div>
+          <h1 class="text-4xl md:text-6xl font-extrabold">تألقي بإطلالة تخطف الأنظار</h1>
+          <span class="inline-block mt-8 bg-white border border-sama-ink px-10 py-3 rounded-lg font-bold">تسوقي الآن</span>
+        </div>
+      </div>
+    {% endif %}
+  </a>
+</section>
+
+{# شبكة صور الأقسام #}
+<section class="container mx-auto px-4 py-10">
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+    {% for category in categories %}
+    <a href="{{ category.url }}" class="group block relative overflow-hidden bg-sama-soft aspect-[4/5]">
+      {% if category.image %}<img src="{{ category.image }}" alt="{{ category.name }}" loading="lazy" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">{% endif %}
+      <span class="absolute bottom-3 inset-x-3 bg-white/90 text-center py-2 font-bold">{{ category.name }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="container mx-auto px-4 py-6">
+  <div class="section-head"><h2>أحدث المنتجات</h2><a href="{{ link('products') }}?source=latest">عرض الكل</a></div>
+  <salla-products-slider source="latest" limit="12"></salla-products-slider>
+</section>
+
+<section class="container mx-auto px-4 py-6">
+  <div class="section-head"><h2>الأكثر مبيعاً</h2><a href="{{ link('products') }}?source=sales">عرض الكل</a></div>
+  <salla-products-slider source="sales" limit="12"></salla-products-slider>
+</section>
+
+<section class="container mx-auto px-4 py-10 grid grid-cols-2 md:grid-cols-4 gap-6 text-center text-sm">
+  <div><p class="text-2xl mb-2">🚚</p><p class="font-bold">شحن سريع</p><p class="opacity-70">لجميع مناطق المملكة</p></div>
+  <div><p class="text-2xl mb-2">🔒</p><p class="font-bold">دفع آمن</p><p class="opacity-70">مدى، فيزا، أبل باي، تابي</p></div>
+  <div><p class="text-2xl mb-2">↩️</p><p class="font-bold">استبدال سهل</p><p class="opacity-70">حسب سياسة المتجر</p></div>
+  <div><p class="text-2xl mb-2">💬</p><p class="font-bold">خدمة عملاء</p><p class="opacity-70">نرد عليك عبر واتساب</p></div>
+</section>
+{% endblock %}

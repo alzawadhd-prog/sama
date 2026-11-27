@@ -1,0 +1,14 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+body { @apply bg-white text-sama-ink font-body; }
+.marquee { @apply overflow-hidden whitespace-nowrap bg-sama-red text-white text-sm py-2.5; }
+.marquee__track { display:inline-flex; gap:3rem; animation: marquee 30s linear infinite; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(50%); } }
+.nav-links a { @apply text-[15px] hover:text-sama-red transition; }
+.section-head { @apply flex items-center justify-between mb-6; }
+.section-head h2 { @apply text-2xl font-bold; }
+.section-head a { @apply text-sm text-sama-red; }
+.product-card img { @apply transition duration-500; }
+.product-card:hover img { transform: scale(1.04); }
+.btn-cart { @apply w-full border border-sama-ink py-2.5 text-sm transition hover:bg-sama-ink hover:text-white; }

@@ -1,0 +1,14 @@
+<div class="product-card">
+  <a href="{{ product.url }}" class="block aspect-[9/16] max-h-[460px] w-full overflow-hidden bg-sama-soft relative">
+    <img src="{{ product.image.url }}" alt="{{ product.image.alt ?: product.name }}" loading="lazy" class="w-full h-full object-cover">
+    {% if product.is_on_sale %}<span class="absolute top-3 start-3 bg-sama-red text-white text-xs px-2 py-1">خصم</span>{% endif %}
+  </a>
+  <div class="pt-3 text-center">
+    <a href="{{ product.url }}" class="block text-[15px]">{{ product.name }}</a>
+    <p class="my-2">
+      {% if product.is_on_sale %}<span class="line-through opacity-50 text-sm me-2">{{ product.regular_price|money }}</span>{% endif %}
+      <span class="font-bold {{ product.is_on_sale ? 'text-sama-red' }}">{{ product.price|money }}</span>
+    </p>
+    <salla-add-product-button product-id="{{ product.id }}" product-status="{{ product.status }}" product-type="{{ product.type }}" class="btn-cart">أضف إلى السلة</salla-add-product-button>
+  </div>
+</div>
