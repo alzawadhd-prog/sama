@@ -1,0 +1,45 @@
+{
+  "name": {
+    "ar": "بوتيك سما",
+    "en": "Boutique Sama"
+  },
+  "repository": "",
+  "author_email": "",
+  "support_url": "",
+  "settings": [
+    {
+      "type": "string",
+      "id": "announcement",
+      "label": "نص الشريط المتحرك",
+      "format": "text",
+      "value": "شحن مجاني فوق ٦٩٩ ريال 🤍 خصم ١٠٪ بكود: sama10"
+    },
+    {
+      "type": "string",
+      "id": "hero_image",
+      "label": "صورة البانر الرئيسي",
+      "format": "image",
+      "value": ""
+    },
+    {
+      "type": "string",
+      "id": "hero_link",
+      "label": "رابط البانر",
+      "format": "text",
+      "value": ""
+    },
+    {
+      "type": "string",
+      "id": "whatsapp",
+      "label": "رقم واتساب (بالصيغة الدولية)",
+      "format": "text",
+      "value": ""
+    }
+  ],
+  "components": [],
+  "features": [
+    "component-featured-products",
+    "menu-images",
+    "filters"
+  ]
+}
